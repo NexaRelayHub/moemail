@@ -11,7 +11,11 @@ const DATABASE_ID = process.env.DATABASE_ID;
 
 const client = new Cloudflare({
   apiToken: CF_API_TOKEN,
+  fetch: globalThis.fetch,
   maxRetries: 5,
+  defaultHeaders: {
+    "Accept-Encoding": "identity",
+  },
 });
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
